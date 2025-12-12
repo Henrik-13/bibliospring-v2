@@ -27,12 +27,10 @@ public class BibliospringApplication {
         User user1 = new User();
         user1.setUsername("abcd1111");
         user1.setPassword("admin");
-        user1.setUid("uid1111");
 
         User user2 = new User();
         user2.setUsername("abcd2222");
         user2.setPassword("admin2");
-        user2.setUid("uid2222");
 
         authService.register(user1);
         authService.register(user2);

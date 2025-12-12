@@ -1,4 +1,4 @@
-package edu.bbte.bibliospring.utils;
+package edu.bbte.bibliospring.config;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;

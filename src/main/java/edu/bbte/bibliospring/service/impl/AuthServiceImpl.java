@@ -3,10 +3,13 @@ package edu.bbte.bibliospring.service.impl;
 import edu.bbte.bibliospring.model.User;
 import edu.bbte.bibliospring.repository.UserRepository;
 import edu.bbte.bibliospring.service.AuthService;
+import edu.bbte.bibliospring.service.exception.ServiceException;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.dao.DataAccessException;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
-
+@Slf4j
 @Service
 public class AuthServiceImpl implements AuthService {
     //    @Autowired
@@ -28,6 +31,11 @@ public class AuthServiceImpl implements AuthService {
     @Override
     public User register(User user) {
         user.setPassword(passwordEncoder.encode(user.getPassword()));
-        return userRepository.saveAndFlush(user);
+        try {
+            return userRepository.saveAndFlush(user);
+        } catch (DataAccessException e) {
+            log.error("Error registering user", e);
+            throw new ServiceException("Error registering user", e);
+        }
     }
 }
